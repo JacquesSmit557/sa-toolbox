@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What will WhatsApp cost me? A rand calculator for the API</title>
+<meta name="description" content="Work out your monthly WhatsApp Business Platform bill in rand: replies, utility, marketing and login codes, with free tiers, bank spread and VAT.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What will WhatsApp cost me? A rand calculator for the API">
+<meta property="og:description" content="Type what you send in a month and get a till slip in rand, with every assumption printed on it. For South African businesses on the WhatsApp API.">
+<meta property="og:url" content="https://jacquessmit557.github.io/sa-toolbox/whatsapp-cost/">
+<meta property="og:image" content="https://jacquessmit557.github.io/sa-toolbox/whatsapp-cost/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The calculator with an invented online shop filled in and a till slip showing the monthly total in rand">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jacquessmit557.github.io/sa-toolbox/whatsapp-cost/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6e2d3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161913" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232b5a2a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fbfaf3' d='M7 4h18v22l-3 3-3-3-3 3-3-3-3 3-3-3z'/%3E%3Cpath stroke='%231d211a' stroke-width='2' d='M10 10h12M10 15h7m2 0h3M10 20h12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#form">Skip to the calculator</a>
+
+<header class="top">
+  <h1>What will WhatsApp cost me?</h1>
+  <p>For South African businesses that send through the <strong>WhatsApp Business Platform</strong>, the API behind CRMs, chatbots and bulk senders. The ordinary phone app is not charged.</p>
+</header>
+
+<main id="main">
+  <p class="stale" id="stale" role="note" hidden></p>
+
+  <div class="counter">
+    <form id="form" class="book" autocomplete="off" novalidate tabindex="-1" aria-label="What you send">
+      <div class="samples">
+        <h2 id="samples-title">Try a sample <span class="aside">(invented)</span></h2>
+        <div class="sample-row" id="samples" role="group" aria-labelledby="samples-title"></div>
+        <p class="said" id="sample-said" hidden><span id="sample-text"></span> <button type="button" class="textual" id="undo">Put mine back</button></p>
+      </div>
+
+      <fieldset class="modes">
+        <legend>What do you want to cost?</legend>
+        <div class="mode-row">
+          <label class="mode"><input type="radio" name="mode" value="month" checked><span>A whole month</span></label>
+          <label class="mode"><input type="radio" name="mode" value="campaign"><span>One campaign</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="month-fields">
+        <legend>Delivered in a month</legend>
+        <p class="note">What you send to SA numbers. Incoming is free.</p>
+        <div class="fields">
+        <div class="field">
+          <label for="replies">Replies</label>
+          <p class="hint" id="replies-hint">Answers, yours or a bot's</p>
+          <div class="box"><input id="replies" name="replies" type="text" inputmode="numeric" autocomplete="off" aria-describedby="replies-hint replies-error" placeholder="0"></div>
+          <p class="error" id="replies-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="utility">Utility</label>
+          <p class="hint" id="utility-hint">Order, booking updates</p>
+          <div class="box"><input id="utility" name="utility" type="text" inputmode="numeric" autocomplete="off" aria-describedby="utility-hint utility-error" placeholder="0"></div>
+          <p class="error" id="utility-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="marketing">Marketing</label>
+          <p class="hint" id="marketing-hint">Specials and news</p>
+          <div class="box"><input id="marketing" name="marketing" type="text" inputmode="numeric" autocomplete="off" aria-describedby="marketing-hint marketing-error" placeholder="0"></div>
+          <p class="error" id="marketing-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="authentication">Authentication</label>
+          <p class="hint" id="authentication-hint">Login codes and PINs</p>
+          <div class="box"><input id="authentication" name="authentication" type="text" inputmode="numeric" autocomplete="off" aria-describedby="authentication-hint authentication-error" placeholder="0"></div>
+          <p class="error" id="authentication-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="numbers">Business phone numbers</label>
+          <p class="hint" id="numbers-hint">Each one gets its own free replies</p>
+          <div class="box"><input id="numbers" name="numbers" type="text" inputmode="numeric" autocomplete="off" aria-describedby="numbers-hint numbers-error"></div>
+          <p class="error" id="numbers-error" hidden></p>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="campaign-fields" hidden>
+        <legend>The campaign</legend>
+        <p class="note">Your own past campaigns give better guesses than any average.</p>
+        <div class="fields">
+        <div class="field">
+          <label for="sent">Marketing messages you send</label>
+          <p class="hint" id="sent-hint">One to each person</p>
+          <div class="box"><input id="sent" name="sent" type="text" inputmode="numeric" autocomplete="off" aria-describedby="sent-hint sent-error" placeholder="0"></div>
+          <p class="error" id="sent-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="delivered">Delivered</label>
+          <p class="hint" id="delivered-hint">Only these are charged</p>
+          <div class="box"><input id="delivered" name="delivered" type="text" inputmode="decimal" autocomplete="off" aria-describedby="delivered-hint delivered-error"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="delivered-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="replyRate">People who reply</label>
+          <p class="hint" id="replyRate-hint">Your guess, out of those delivered</p>
+          <div class="box"><input id="replyRate" name="replyRate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="replyRate-hint replyRate-error"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="replyRate-error" hidden></p>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dollars to rand</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="rand">Rand for one US dollar</label>
+          <p class="hint" id="rand-hint"><span id="rand-hint-text">Change it to today&#39;s rate</span></p>
+          <div class="box"><span class="unit" aria-hidden="true">R</span><input id="rand" name="rand" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rand-hint rand-error"></div>
+          <p class="error" id="rand-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="spread">Bank spread</label>
+          <p class="hint" id="spread-hint">What your bank adds on top, if you know it</p>
+          <div class="box"><input id="spread" name="spread" type="text" inputmode="decimal" autocomplete="off" aria-describedby="spread-hint spread-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="spread-error" hidden></p>
+        </div>
+        </div>
+      </fieldset>
+
+      <details id="fees">
+        <summary><span>Provider fees and VAT</span><span class="state" id="fees-state"></span></summary>
+        <div class="fields">
+        <div class="field">
+          <label for="feeMessage">Provider fee per message</label>
+          <p class="hint" id="feeMessage-hint">In rand cents, before VAT</p>
+          <div class="box"><input id="feeMessage" name="feeMessage" type="text" inputmode="decimal" autocomplete="off" aria-describedby="feeMessage-hint feeMessage-error" placeholder="0"><span class="unit" aria-hidden="true">c</span></div>
+          <p class="error" id="feeMessage-error" hidden></p>
+        </div>
+        <div class="field month-only">
+          <label for="feeMonth">Provider fee per month</label>
+          <p class="hint" id="feeMonth-hint">In rand, before VAT</p>
+          <div class="box"><span class="unit" aria-hidden="true">R</span><input id="feeMonth" name="feeMonth" type="text" inputmode="decimal" autocomplete="off" aria-describedby="feeMonth-hint feeMonth-error" placeholder="0"></div>
+          <p class="error" id="feeMonth-error" hidden></p>
+        </div>
+        </div>
+        <label class="tick"><input type="checkbox" id="vatProvider" name="vatProvider"><span>Add 15% VAT to provider fees</span></label>
+        <label class="tick"><input type="checkbox" id="vatMeta" name="vatMeta"><span>Add 15% VAT to Meta&#39;s charges. <em>Your accountant decides</em> if this applies to you.</span></label>
+      </details>
+
+      <details id="ads" class="month-only">
+        <summary><span>Free ad windows</span><span class="state" id="ads-state"></span></summary>
+        <p class="note">When a customer taps your click to WhatsApp ad or Facebook page button and you answer within 24 hours, everything you send them is free until that window closes. It can stay open for up to 7 days.</p>
+        <div class="fields">
+        <div class="field">
+          <label for="adReplies">Replies in ad windows</label>
+          <p class="hint" id="adReplies-hint">Share of the replies above</p>
+          <div class="box"><input id="adReplies" name="adReplies" type="text" inputmode="decimal" autocomplete="off" aria-describedby="adReplies-hint adReplies-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="adReplies-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="adUtility">Utility in ad windows</label>
+          <p class="hint" id="adUtility-hint">Share of the utility above</p>
+          <div class="box"><input id="adUtility" name="adUtility" type="text" inputmode="decimal" autocomplete="off" aria-describedby="adUtility-hint adUtility-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="adUtility-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="adMarketing">Marketing in ad windows</label>
+          <p class="hint" id="adMarketing-hint">Share of the marketing above</p>
+          <div class="box"><input id="adMarketing" name="adMarketing" type="text" inputmode="decimal" autocomplete="off" aria-describedby="adMarketing-hint adMarketing-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="adMarketing-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="adAuthentication">Authentication in ad windows</label>
+          <p class="hint" id="adAuthentication-hint">Share of the authentication above</p>
+          <div class="box"><input id="adAuthentication" name="adAuthentication" type="text" inputmode="decimal" autocomplete="off" aria-describedby="adAuthentication-hint adAuthentication-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="adAuthentication-error" hidden></p>
+        </div>
+        </div>
+      </details>
+
+      <details id="old" class="month-only">
+        <summary><span>For the old price</span><span class="state" id="old-state"></span></summary>
+        <div class="fields">
+        <div class="field wide">
+          <label for="inWindow">Utility sent in an open chat</label>
+          <p class="hint" id="inWindow-hint">Share sent within 24 hours of the customer writing. Free before 1 October 2026, charged now, so this only changes the comparison</p>
+          <div class="box"><input id="inWindow" name="inWindow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="inWindow-hint inWindow-error" placeholder="0"><span class="unit" aria-hidden="true">%</span></div>
+          <p class="error" id="inWindow-error" hidden></p>
+        </div>
+        </div>
+      </details>
+
+      <p class="private">Nothing you type is stored or sent anywhere. <button type="reset" class="textual">Clear it all</button></p>
+    </form>
+
+    <section class="till" id="slip" tabindex="-1" aria-labelledby="slip-title">
+      <div class="paper" id="paper"></div>
+      <div class="actions">
+        <button type="button" id="copy">Copy summary</button>
+        <button type="button" id="print">Print or save as PDF</button>
+        <button type="button" id="link">Copy link</button>
+      </div>
+      <p class="done" id="done" role="status"></p>
+      <div class="by-hand" id="by-hand" hidden>
+        <label for="by-hand-text">Your browser blocked copying. Select this and copy it yourself.</label>
+        <textarea id="by-hand-text" rows="6" readonly></textarea>
+      </div>
+      <p class="unseen" id="live" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="card-title">
+      <span class="pin" aria-hidden="true"></span>
+      <h2 id="card-title">Rate card</h2>
+      <div id="card"></div>
+    </section>
+
+    <section class="small" aria-labelledby="small-title">
+      <h2 id="small-title">What this sum assumes</h2>
+      <ul id="assumes"></ul>
+      <h3>Where the rates come from</h3>
+      <ul id="sources"></ul>
+      <p id="band-warning"></p>
+    </section>
+  </div>
+
+  <div class="bar"><a href="#slip" id="bar"><span id="bar-label">This month</span><b id="bar-total">R0.00</b><span class="see">See the slip</span></a></div>
+</main>
+
+<footer>
+  <p>Not affiliated with, endorsed by or connected to Meta or WhatsApp. The names are used only to say what is being priced. Estimates only, not a quote.</p>
+  <p>Part of <a href="https://jacquessmit557.github.io/sa-toolbox/">SA Toolbox</a>, a box of free tools.</p>
+</footer>
+<noscript><p class="stale">This calculator needs JavaScript switched on to do the sums. It makes no network calls.</p></noscript>
+
+<script src="js/rates.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/inputs.js"></script>
+<script src="js/format.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

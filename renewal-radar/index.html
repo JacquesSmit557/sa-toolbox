@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renewal Radar: every expiry date on one departures board</title>
+<meta name="description" content="Licences, insurance, domains and warranties sorted by how soon they expire, with a calendar file and email reminders. Your list stays on this device.">
+<meta property="og:title" content="Renewal Radar: every expiry date on one departures board">
+<meta property="og:description" content="Licences, insurance, domains and warranties sorted by how soon they expire, with a calendar file and email reminders. Your list stays on this device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jacquessmit557.github.io/sa-toolbox/renewal-radar/">
+<meta property="og:image" content="https://jacquessmit557.github.io/sa-toolbox/renewal-radar/docs/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Renewal Radar board with invented sample items: what is due next, a twelve month strip and the full list.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jacquessmit557.github.io/sa-toolbox/renewal-radar/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c1316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3c63f" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%230c1316'/><path d='M5 7h22v8H5zM5 17h22v8H5z' fill='%23ffb52e'/><path d='M16 7v18' stroke='%230c1316' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#listTitle">Skip to the list</a>
+
+<!-- One shape per urgency, used on the strip, in the group headings and in the rows. -->
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="m-expired" viewBox="0 0 16 16"><path d="M1 1h14v14H1z" fill="currentColor"/><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="var(--glyph-cut)" stroke-width="2" fill="none"/></symbol>
+  <symbol id="m-critical" viewBox="0 0 16 16"><path d="M8 0l8 8-8 8-8-8z" fill="currentColor"/></symbol>
+  <symbol id="m-soon" viewBox="0 0 16 16"><path d="M8 1.5l7 13H1z" fill="currentColor"/></symbol>
+  <symbol id="m-watch" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="var(--glyph-back)" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="m-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" fill="currentColor"/></symbol>
+</svg>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="mast-id">
+      <h1>Renewal Radar</h1>
+      <p id="todayText"></p>
+    </div>
+    <div class="mast-do">
+      <button type="button" class="btn" id="btnFiles" aria-expanded="false" aria-controls="files">Files</button>
+      <button type="button" class="btn btn-main" id="btnAdd">Add item</button>
+    </div>
+  </div>
+</header>
+
+<section class="files" id="files" aria-label="Import, export and calendar" hidden>
+  <div class="files-in">
+    <div class="files-group" role="group" aria-labelledby="filesIn">
+      <h2 id="filesIn">Bring in</h2>
+      <button type="button" class="file" id="btnCsv"><b>Spreadsheet (CSV)</b> <span>Adds to the board. Needs a name and an expiry date column.</span></button>
+      <button type="button" class="file" id="btnImport"><b>Backup (JSON)</b> <span>Replaces what is on the board.</span></button>
+    </div>
+    <div class="files-group" role="group" aria-labelledby="filesOut">
+      <h2 id="filesOut">Take out</h2>
+      <button type="button" class="file" id="btnIcs"><b>Calendar file</b> <span>One event per item, with alarms 90, 30 and 7 days ahead.</span></button>
+      <button type="button" class="file" id="btnCsvOut"><b>Spreadsheet (CSV)</b> <span>Opens in Excel or Sheets, and can be brought back in.</span></button>
+      <button type="button" class="file" id="btnExport"><b>Backup (JSON)</b> <span>Everything, and what the email script reads.</span></button>
+    </div>
+    <div class="files-group" role="group" aria-labelledby="filesReset">
+      <h2 id="filesReset">Start over</h2>
+      <button type="button" class="file" id="btnSample"><b>Load the sample</b> <span>Sixteen invented items, dated around today.</span></button>
+      <button type="button" class="file" id="btnClear"><b>Remove everything</b> <span>Clears the board and this browser's copy.</span></button>
+    </div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+    <input type="file" id="csvInput" accept="text/csv,.csv,.txt" hidden>
+  </div>
+</section>
+
+<main>
+  <noscript><p class="notices">Renewal Radar runs entirely in your browser, so it needs JavaScript switched on.</p></noscript>
+  <div id="notices" class="notices" role="status"></div>
+
+  <section class="hero blank" id="blank" aria-labelledby="blankTitle" hidden>
+    <div class="blank-say">
+      <h2 id="blankTitle">Nothing on the board yet</h2>
+      <p>Add whatever has a date on it: a licence disc, a policy, a domain, a warranty.
+        The nearest one goes to the top. What you type stays in this browser.</p>
+      <p class="blank-do">
+        <button type="button" class="btn btn-main" id="btnTry">Try a sample</button>
+        <button type="button" class="btn" id="btnFirst">Add your first item</button>
+      </p>
+      <p class="fine">Have a list already? <b>Files</b> takes a CSV from any spreadsheet.</p>
+    </div>
+    <div class="blank-board" aria-hidden="true"></div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="What is due next" hidden>
+    <div class="next" id="next"></div>
+    <div class="horizon">
+      <div class="horizon-head">
+        <h2 id="stripTitle">The next 12 months</h2>
+        <p id="stripNote"></p>
+      </div>
+      <div class="track" id="track">
+        <div class="scale" id="scale" aria-hidden="true"></div>
+        <div class="strip" id="strip" role="listbox" tabindex="0"
+             aria-labelledby="stripTitle" aria-describedby="stripHelp"></div>
+      </div>
+      <p class="sr" id="stripHelp">One mark for each item, in date order. Arrow keys move between them, Enter shows the item in the list. Everything here is also in the list below.</p>
+      <div class="readout">
+        <button type="button" class="btn step" id="markPrev" aria-label="Previous mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L4 8l7 6z" fill="currentColor"/></svg></button>
+        <button type="button" class="readout-go" id="markGo"></button>
+        <button type="button" class="btn step" id="markNext" aria-label="Next mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l7 6-7 6z" fill="currentColor"/></svg></button>
+      </div>
+      <p class="sr" id="markSay" role="status"></p>
+    </div>
+  </section>
+
+  <section id="report" class="report" aria-labelledby="reportTitle" hidden></section>
+
+  <div class="floor" id="floor" hidden>
+    <section class="tracked" aria-labelledby="listTitle">
+      <div class="tracked-head">
+        <h2 id="listTitle" tabindex="-1">Everything tracked</h2>
+        <p id="listCount" role="status"></p>
+        <button type="button" class="btn" id="btnFind" aria-expanded="false" aria-controls="tools">Find</button>
+      </div>
+      <div class="tools" id="tools">
+        <div class="field">
+          <label for="search">Search</label>
+          <input type="search" id="search" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter"></select>
+        </div>
+        <div class="chips" role="group" aria-label="Show only">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="expired" aria-pressed="false">Expired</button>
+          <button type="button" class="chip" data-filter="critical" aria-pressed="false">7 days</button>
+          <button type="button" class="chip" data-filter="soon" aria-pressed="false">30 days</button>
+          <button type="button" class="chip" data-filter="watch" aria-pressed="false">90 days</button>
+          <button type="button" class="btn" id="btnClearFilters" hidden>Clear filters</button>
+        </div>
+      </div>
+      <div class="cols" id="cols" aria-hidden="true">
+        <span>Due in</span><span>Status</span><span>Item</span><span>Expires</span><span>Renews</span><span class="w-cat">Category</span><span>Provider</span><span class="num">Cost</span><span class="w-notes">Notes</span><span></span>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="costs" aria-labelledby="costTitle">
+      <h2 id="costTitle">What it adds up to</h2>
+      <div id="costs"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Hidden until the board is drawn, so it does not jump down the page. -->
+<footer class="foot" id="foot" hidden>
+  <p>Your list is kept in this browser and nowhere else. This page sends nothing over
+    the internet. Browser clean ups can wipe it, so take a backup from <b>Files</b> now and then.
+    <b>Remove everything</b>, in the same place, deletes it.</p>
+  <p>Part of <a href="https://jacquessmit557.github.io/sa-toolbox/">SA Toolbox</a>, a box of free tools.</p>
+</footer>
+
+<div class="undo" id="undo" hidden>
+  <p id="undoText" role="status"></p>
+  <button type="button" class="btn btn-main" id="btnUndo">Undo</button>
+  <button type="button" class="btn" id="btnUndoClose">Dismiss</button>
+</div>
+
+<dialog id="itemDialog" class="sheet" aria-labelledby="formTitle">
+  <form id="formItem" autocomplete="off" novalidate>
+    <div class="sheet-head">
+      <h2 id="formTitle">Add an item</h2>
+      <button type="button" class="btn" id="btnFormClose">Close</button>
+    </div>
+    <div class="sheet-body">
+      <p class="fine wide">Saved in this browser only. Leave out policy and ID numbers you would not want seen on a shared computer.</p>
+      <div class="field wide">
+        <label for="fName">What is it</label>
+        <input type="text" id="fName" name="name" maxlength="80" aria-describedby="eName" placeholder="Vehicle licence disc">
+        <p class="error" id="eName"></p>
+      </div>
+      <div class="field">
+        <label for="fExpires">Expires on</label>
+        <input type="date" id="fExpires" name="expires" aria-describedby="eExpires">
+        <p class="error" id="eExpires"></p>
+      </div>
+      <div class="field">
+        <label for="fCycle">Renews</label>
+        <select id="fCycle" name="cycle"></select>
+      </div>
+      <div class="field">
+        <label for="fCategory">Category</label>
+        <select id="fCategory" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="fCost">Cost in rand <i>(optional)</i></label>
+        <input type="text" id="fCost" name="cost" inputmode="decimal" aria-describedby="eCost" placeholder="624.00">
+        <p class="error" id="eCost"></p>
+      </div>
+      <div class="field">
+        <label for="fOwner">Provider or office <i>(optional)</i></label>
+        <input type="text" id="fOwner" name="owner" maxlength="60" placeholder="Licensing department">
+      </div>
+      <div class="field">
+        <label for="fUrl">Link <i>(optional)</i></label>
+        <input type="url" id="fUrl" name="url" inputmode="url" maxlength="300" aria-describedby="eUrl" placeholder="https://">
+        <p class="error" id="eUrl"></p>
+      </div>
+      <div class="field wide">
+        <label for="fNotes">Notes <i>(optional)</i></label>
+        <input type="text" id="fNotes" name="notes" maxlength="160" placeholder="Renew online, needs proof of address">
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button type="submit" class="btn btn-main" id="btnSubmit">Add to the board</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="askDialog" class="sheet small" aria-labelledby="askText">
+  <div class="sheet-body one"><p id="askText"></p></div>
+  <div class="sheet-foot">
+    <button type="button" class="btn" id="askNo">Cancel</button>
+    <button type="button" class="btn btn-main" id="askYes">OK</button>
+  </div>
+</dialog>
+
+<dialog id="orderDialog" class="sheet small" aria-labelledby="orderTitle" aria-describedby="orderText">
+  <div class="sheet-body one">
+    <h2 id="orderTitle">Which comes first, the day or the month?</h2>
+    <p id="orderText"></p>
+    <button type="button" class="file" id="orderDay"></button>
+    <button type="button" class="file" id="orderMonth"></button>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn" id="orderCancel">Cancel, import nothing</button>
+  </div>
+</dialog>
+
+<script src="js/storage.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/csv.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

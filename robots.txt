@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jacquessmit557.github.io/sa-toolbox/sitemap.xml

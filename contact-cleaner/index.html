@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data: file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact List Cleaner: from messy sheet to clean import</title>
+<link rel="canonical" href="https://jacquessmit557.github.io/sa-toolbox/contact-cleaner/">
+<meta name="description" content="Turn a messy contact spreadsheet into a CSV file GoHighLevel can import. Fixes phones, emails, names and duplicates, and shows every change. Works offline.">
+<meta property="og:title" content="Contact List Cleaner">
+<meta property="og:description" content="Turn a messy contact spreadsheet into a file GoHighLevel can import, with every correction shown before you download.">
+<meta property="og:type" content="website">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9f0ea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1926">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23f7faf4'/><path d='M4 9h24M4 16h24M4 23h24' stroke='%237fa3a8' stroke-width='1.5'/><path d='M5 17.5q6-3 11-1t11-2' stroke='%23b8261b' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tool</a>
+
+<header class="masthead">
+  <h1>Contact List Cleaner</h1>
+  <p>Marks up a messy contact list the way a proofreader would, then hands you a CSV file GoHighLevel can import.</p>
+</header>
+
+<main id="main" class="desk" data-state="empty" tabindex="-1">
+
+  <section id="bring" class="step" aria-labelledby="bring-h">
+    <h2 id="bring-h"><span class="no" aria-hidden="true">1</span> Bring the list in</h2>
+    <div id="problem" role="alert"></div>
+    <div id="loaded" hidden></div>
+    <div id="intake">
+      <div class="drop" id="drop">
+        <p class="drop-line">Drop a .csv file here</p>
+        <div class="actions">
+          <input type="file" id="file" class="vh" accept=".csv,.txt,.tsv,.tab,.xlsx,.xls,text/csv,text/plain">
+          <label for="file" class="btn main">Choose a file</label>
+          <button type="button" class="btn" id="sample">Try a sample</button>
+        </div>
+      </div>
+      <div class="paste">
+        <label for="paste">Or paste cells copied from a spreadsheet</label>
+        <textarea id="paste" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="private"></textarea>
+        <button type="button" class="btn" id="read-paste">Read what I pasted</button>
+      </div>
+    </div>
+    <p id="private" class="quiet">The list never leaves this device, and nothing is stored. Reload the page and it is all gone.</p>
+  </section>
+
+  <section id="specimen" class="step" aria-labelledby="specimen-h">
+    <h2 id="specimen-h">What comes back</h2>
+    <p class="quiet">Three rows from the sample. What was there is struck out, what replaces it stands next to it, and the reason is underneath.</p>
+    <div id="specimen-table"></div>
+  </section>
+
+  <section id="match" class="step" aria-labelledby="match-h" hidden>
+    <h2 id="match-h"><span class="no" aria-hidden="true">2</span> Match the columns</h2>
+    <details id="match-box">
+      <summary id="match-sum"></summary>
+      <div id="columns"></div>
+    </details>
+    <p id="match-note" class="quiet"></p>
+    <div id="settings" class="settings">
+      <div class="field"><label for="country">Phones with no country code are from</label><select id="country"></select></div>
+      <div class="field"><label for="heading">Column names are in</label><select id="heading"></select></div>
+      <label class="tick"><input type="checkbox" id="mobile-first" checked> <span>Put a cellphone in Phone ahead of a landline</span></label>
+      <label class="tick"><input type="checkbox" id="name-only" checked> <span>Keep people who have a name but no email or phone</span></label>
+    </div>
+  </section>
+
+  <section id="review" class="step" aria-labelledby="review-h" hidden>
+    <h2 id="review-h" tabindex="-1"><span class="no" aria-hidden="true">3</span> Review</h2>
+    <div id="questions"></div>
+    <h3 id="ledger-h">Every row, marked up</h3>
+    <div class="ledger-tools">
+      <div class="filters" role="group" aria-label="Which rows to show" id="filters"></div>
+      <div class="field find"><label for="find">Find a name, email, number or row</label><input type="search" id="find" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div id="ledger"></div>
+    <div id="pager" class="pager"></div>
+  </section>
+
+  <aside id="side" aria-label="Report and download" hidden>
+    <section id="report" aria-labelledby="report-h">
+      <h2 id="report-h">Report</h2>
+      <div id="sum"></div>
+    </section>
+    <section id="download" aria-labelledby="download-h">
+      <h2 id="download-h"><span class="no" aria-hidden="true">4</span> Download</h2>
+      <fieldset class="dnd" id="dnd-choice">
+        <legend>People marked do not contact</legend>
+        <label class="tick"><input type="radio" name="dnd" value="column" checked> <span>Keep them in the clean file, with DND set to Yes</span></label>
+        <label class="tick"><input type="radio" name="dnd" value="separate"> <span>Put them in a file of their own</span></label>
+      </fieldset>
+      <div id="files"></div>
+      <p class="law">Cleaning a list does not give you permission to message it. Under POPIA you still need consent, or an existing customer relationship, before you market to anyone.</p>
+    </section>
+  </aside>
+</main>
+
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+
+<footer class="foot">
+  <p>Import rules read from HighLevel's help pages in December 2026. HighLevel and GoHighLevel belong to their owner; this tool is independent and not affiliated with them.</p>
+  <p>Part of <a href="https://jacquessmit557.github.io/sa-toolbox/">SA Toolbox</a>, a box of free tools.</p>
+</footer>
+
+<noscript><p class="noscript">This tool runs in your browser and needs JavaScript switched on.</p></noscript>
+<script src="js/fields.js"></script>
+<script src="js/countries.js"></script>
+<script src="js/csv.js"></script>
+<script src="js/phones.js"></script>
+<script src="js/emails.js"></script>
+<script src="js/names.js"></script>
+<script src="js/dates.js"></script>
+<script src="js/cleaner.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

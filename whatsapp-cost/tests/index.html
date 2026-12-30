@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests: what will WhatsApp cost me?</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.5 "Courier New", monospace; max-width: 60rem; margin: 0 auto; padding: 1rem;
+    background: light-dark(#fbfaf3, #171a14); color: light-dark(#1d211a, #ebe8d8); }
+  .verdict { padding: 1rem; border: 2px solid; font-weight: 800; }
+  .bad, .fail { color: light-dark(#9c2a1c, #f0a392); }
+  .good { color: light-dark(#2b5a2a, #9ccb8b); }
+  li { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tests</h1>
+<p>The same checks run from a terminal with <code>node tests/run.js</code>.</p>
+<div id="results">Running.</div>
+</main>
+<script src="../js/rates.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/inputs.js"></script>
+<script src="../js/format.js"></script>
+<script src="../js/samples.js"></script>
+<script src="harness.js"></script>
+<script src="cases.js"></script>
+<script>
+  const t = Harness.create();
+  TestCases(t, { rates: WhatsAppRates, engine: CostEngine, inputs: CostInputs, format: CostFormat, samples: CostSamples });
+  Harness.render(t.results, document.getElementById('results'));
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "SA Toolbox",
+  "address": "https://jacquessmit557.github.io/sa-toolbox/",
+  "repository": "https://github.com/JacquesSmit557/sa-toolbox",
+  "tools": [
+    {
+      "folder": "scam-check",
+      "name": "Is this link a scam?",
+      "line": "Paste a link, an SMS or a WhatsApp. See who really owns the address, and why it looks right or wrong.",
+      "for": "Anyone who just got a parcel message they did not expect",
+      "accent": "#b4231a",
+      "version": "1.1",
+      "updated": "2026-12-30"
+    },
+    {
+      "folder": "renewal-radar",
+      "name": "Renewal Radar",
+      "line": "Licences, insurance, domains and warranties on one board, sorted by how soon they run out.",
+      "for": "Homes and small offices with too many expiry dates",
+      "accent": "#8a5a00",
+      "version": "1.1",
+      "updated": "2026-12-30"
+    },
+    {
+      "folder": "whatsapp-cost",
+      "name": "What will WhatsApp cost me?",
+      "line": "Type what you send in a month. Get a till slip in rand, with every assumption printed on it.",
+      "for": "Businesses that send through the WhatsApp API",
+      "accent": "#2b5a2a",
+      "version": "1.2",
+      "updated": "2026-12-30"
+    },
+    {
+      "folder": "contact-cleaner",
+      "name": "Contact List Cleaner",
+      "line": "Turn a messy contact spreadsheet into a clean import file. Every correction is shown before you download.",
+      "for": "Anyone moving contacts into a CRM such as GoHighLevel",
+      "accent": "#26395a",
+      "version": "1.1",
+      "updated": "2026-12-30"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "title": "The box opens with four tools",
+      "text": "A scam check for links and messages, Renewal Radar, a WhatsApp price calculator and Contact List Cleaner. The WhatsApp rates were checked for 1 January 2027 and South Africa stays the same."
+    }
+  ]
+}

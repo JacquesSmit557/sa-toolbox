@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tests</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+  .verdict { display: flex; gap: 1rem; padding: 1rem; border: 2px solid; border-radius: 6px; flex-wrap: wrap; }
+  .verdict.bad, .fail .mark, .detail { color: light-dark(#b3201a, #ff8f86); }
+  .verdict.good, .mark { color: light-dark(#14693a, #7ad79f); }
+  h2 { font-size: 1.1rem; display: flex; justify-content: space-between; }
+  ul { list-style: none; padding: 0; }
+  li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); overflow-wrap: anywhere; }
+  .detail { grid-column: 2; }
+</style>
+</head>
+<body>
+<h1>Tests</h1>
+<p>The same checks run from a terminal with <code>node tests/run.js</code>.</p>
+<div id="results">Running.</div>
+<script src="../js/rules.js"></script>
+<script src="../js/checker.js"></script>
+<script src="harness.js"></script>
+<script src="batches.js"></script>
+<script src="cases.js"></script>
+<script>
+  var t = Harness.create();
+  TestCases(t, Checker, TestBatches);
+  Harness.render(t.results, document.getElementById('results'));
+</script>
+</body>
+</html>

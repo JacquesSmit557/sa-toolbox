@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests: Contact List Cleaner</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#14223a, #e6ede4); --bad: light-dark(#b0231a, #ff8d7c); }
+  body { font: 1.0625rem/1.5 "Seravek", "Segoe UI", "Carlito", Arial, sans-serif; color: var(--ink); background: light-dark(#f8fbf5, #162334); max-width: 52rem; margin: 0 auto; padding: 1rem; }
+  h1, h2 { font-family: "Iowan Old Style", "Charter", "Bitstream Charter", Cambria, Georgia, serif; }
+  h2 { font-size: 1.1875rem; margin: 1.5rem 0 .25rem; border-bottom: 1px solid; }
+  ul { list-style: none; padding: 0; margin: 0; } li { overflow-wrap: anywhere; }
+  .fail { color: var(--bad); font-weight: 700; } #verdict { font-weight: 700; border-block: 3px double; padding: .5rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tests</h1>
+<p>The same checks run in a terminal with <code>node tests/run.js</code>.</p>
+<p id="verdict" role="status">Running.</p>
+<div id="results"></div>
+</main>
+<script src="../js/fields.js"></script>
+<script src="../js/countries.js"></script>
+<script src="../js/csv.js"></script>
+<script src="../js/phones.js"></script>
+<script src="../js/emails.js"></script>
+<script src="../js/names.js"></script>
+<script src="../js/dates.js"></script>
+<script src="../js/cleaner.js"></script>
+<script src="../js/sample.js"></script>
+<script src="harness.js"></script>
+<script src="cases.js"></script>
+<script>
+  var t = Harness.create();
+  TestCases(t, { Fields: Fields, Countries: Countries, Csv: Csv, Phones: Phones, Emails: Emails, Names: Names, Dates: Dates, Cleaner: Cleaner, Sample: Sample });
+  var s = Harness.summarise(t.results), box = document.getElementById('results'), suite = null, list;
+  document.getElementById('verdict').textContent = s.passed + ' passed, ' + s.failed + ' failed';
+  t.results.forEach(function (r) {
+    if (r.suite !== suite) { suite = r.suite; var h = document.createElement('h2'); h.textContent = suite; box.appendChild(h); list = document.createElement('ul'); box.appendChild(list); }
+    var li = document.createElement('li'); li.textContent = (r.pass ? 'Pass  ' : 'FAIL  ') + r.name + (r.detail ? ': ' + r.detail : ''); if (!r.pass) li.className = 'fail'; list.appendChild(li);
+  });
+</script>
+</body>
+</html>

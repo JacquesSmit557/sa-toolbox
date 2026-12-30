@@ -1,0 +1,29 @@
+name: Report a problem
+description: Something is wrong, unclear or out of date
+title: "Problem: "
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Please use made up names and numbers in your example.
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool?
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: device
+    attributes:
+      label: Your device and browser
+      placeholder: Samsung phone, Chrome

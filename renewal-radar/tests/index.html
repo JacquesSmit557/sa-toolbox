@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renewal Radar tests</title>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  .tests { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
+  .tests h1 { font-size: 1.75rem; }
+  .lede { color: var(--quiet); margin: .5rem 0 1.25rem; max-width: 72ch; }
+  .verdict { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; padding: .75rem 1rem; margin-bottom: 1.5rem; background: var(--panel); border-left: 6px solid var(--edge); }
+  .verdict.bad { background: var(--lamp); color: var(--on-lamp); border-color: var(--ink); }
+  .verdict b { font-size: 1.25rem; }
+  .suite { margin-bottom: 1.25rem; background: var(--panel); }
+  .suite h2 { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 1rem; border-bottom: 2px solid var(--edge); font-size: 1.125rem; }
+  .suite li { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding: .25rem 1rem; }
+  .suite li.fail { background: var(--lamp); color: var(--on-lamp); }
+  .mark { all: unset; font-weight: 700; color: var(--quiet); }
+  .fail .mark { color: inherit; }
+  .detail { grid-column: 2; font-family: Consolas, Menlo, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="tests">
+  <h1>Renewal Radar tests</h1>
+  <p class="lede">
+    Date arithmetic, urgency bands, renewal cycles, the calendar file, CSV in and
+    out, and what happens when storage is full or blocked. Open this file straight from disk, nothing needs installing. The same
+    assertions run from a terminal with <code>node tests/run.js</code>.
+  </p>
+  <div id="results">Running.</div>
+</div>
+
+<script src="../js/model.js"></script>
+<script src="../js/csv.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/sample-data.js"></script>
+<script src="harness.js"></script>
+<script src="cases.js"></script>
+<script>
+(function () {
+  var target = document.getElementById('results');
+  try {
+    var t = Harness.create();
+    TestCases(t, Model, Csv, Store, SampleData);
+    Harness.render(t.results, target);
+  } catch (error) {
+    target.innerHTML = '<div class="verdict bad"><b>The suite could not finish</b>' +
+      '<span></span></div><pre class="detail"></pre>';
+    target.querySelector('.detail').textContent = String(error && error.stack || error);
+    document.title = 'Broken | Renewal Radar tests';
+  }
+})();
+</script>
+</body>
+</html>
